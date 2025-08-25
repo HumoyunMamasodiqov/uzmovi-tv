@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Carousel</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .navbar {
+            position: fixed;
+            top: -100px;
+            width: 100%;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 20px;
+            transition: top 0.5s ease-in-out;
+        }
+        .navbar.show {
+            top: 0;
+        }
+        .toggle-button {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .carousel {
+            width: 80%;
+            overflow: hidden;
+            position: relative;
+            margin-top: 60px;
+        }
+        .carousel-images {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .carousel-images img {
+            width: 100%;
+            height: auto;
+        }
+        .carousel-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .carousel-button.left {
+            left: 10px;
+        }
+        .carousel-button.right {
+            right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar" id="navbar">My Animated Navbar</div>
+    <button class="toggle-button" onclick="toggleNavbar()">Toggle Navbar</button>
+
+    <div class="carousel">
+        <div class="carousel-images" id="carousel-images">
+            <img src="/mnt/data/carousel_slice_1.png" alt="Slide 1">
+            <img src="/mnt/data/carousel_slice_2.png" alt="Slide 2">
+            <img src="/mnt/data/carousel_slice_3.png" alt="Slide 3">
+        </div>
+        <button class="carousel-button left" onclick="prevSlide()">&#10094;</button>
+        <button class="carousel-button right" onclick="nextSlide()">&#10095;</button>
+    </div>
+
+    <script>
+        let currentIndex = 0;
+        const images = document.getElementById('carousel-images');
+        const totalImages = images.children.length;
+
+        function updateCarousel() {
+            images.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalImages;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+            updateCarousel();
+        }
+
+        // Auto-slide every 3 seconds
+        setInterval(() => {
+            nextSlide();
+        }, 3000);
+
+        // Update carousel immediately on load
+        updateCarousel();
+
+        // Navbar animation
+        const navbar = document.getElementById('navbar');
+        function toggleNavbar() {
+            navbar.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
